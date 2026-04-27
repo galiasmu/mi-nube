@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  server:
+    build:
+      # Contexto = raíz del proyecto (necesita ver server/ y web/)
+      context: .
+      dockerfile: Dockerfile
+    container_name: mi-nube-server
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      # Acá va el disco donde se guardan los archivos
+      # Cambiar /mnt/disco por la ruta real del disco en el dispositivo
+      - /mnt/disco:/mnt/storage
+    environment:
+      - PORT=3000
+      - STORAGE_PATH=/mnt/storage
+      - JWT_SECRET=${JWT_SECRET}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - DEVICE_NAME=${DEVICE_NAME:-Mi Nube}
+    networks:
+      - mi-nube-net
+
+  # Cloudflare Tunnel: resuelve el acceso remoto sin IP fija ni abrir puertos
+  # Para activarlo: crear un tunnel en https://dash.cloudflare.com y pegar el token
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: mi-nube-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TOKEN}
+    networks:
+      - mi-nube-net
+    depends_on:
+      - server
+    profiles:
+      # Solo se levanta si pasás --profile tunnel
+      # Así podés probar local sin necesitar el token de Cloudflare
+      - tunnel
+
+networks:
+  mi-nube-net:
+    driver: bridge

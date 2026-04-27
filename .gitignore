@@ -1,0 +1,82 @@
+# =============================================================
+#  Mi Nube — .gitignore
+# =============================================================
+
+# ---------- Secretos (NUNCA commitear) ----------
+.env
+**/.env
+!**/.env.example
+*.key
+*.pem
+*.p12
+
+# ---------- Dependencias ----------
+node_modules/
+**/node_modules/
+
+# ---------- Builds / outputs ----------
+web/dist/
+server/web/dist/
+dist/
+build/
+
+# ---------- Storage de usuario ----------
+# Los archivos subidos NO entran al repo
+storage/
+server/storage/
+**/thumbnails/
+
+# ---------- Flutter (app/) ----------
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/.pub-cache/
+app/.pub/
+app/build/
+app/android/.gradle/
+app/android/captures/
+app/android/gradlew
+app/android/gradlew.bat
+app/android/local.properties
+app/android/**/GeneratedPluginRegistrant.*
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+
+# ---------- Cloudflare Tunnel (credenciales) ----------
+tunnel/*.json
+tunnel/config.yml
+!tunnel/config.yml.example
+
+# ---------- Docker ----------
+docker-compose.yml.bak
+docker-compose.override.yml
+
+# ---------- Logs ----------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+*.log
+logs/
+
+# ---------- IDEs / editores ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- Sistema operativo ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------- Caches varios ----------
+.cache/
+.parcel-cache/
+.npm/
+.eslintcache

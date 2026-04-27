@@ -1,0 +1,16 @@
+# Cloudflare Tunnel config
+# Este archivo se genera automáticamente con setup-tunnel.sh
+# También podés usarlo con Docker en vez del servicio systemd
+
+tunnel: TU_TUNNEL_ID_ACA
+credentials-file: /etc/cloudflared/TU_TUNNEL_ID_ACA.json
+
+ingress:
+  # Panel web y API
+  - hostname: nube.tudominio.com
+    service: http://server:3000
+    originRequest:
+      noTLSVerify: false
+
+  # Fallback
+  - service: http_status:404

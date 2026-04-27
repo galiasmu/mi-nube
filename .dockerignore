@@ -1,0 +1,42 @@
+# Evita que Docker copie basura o secretos al contexto de build
+
+# Dependencias
+**/node_modules
+**/npm-debug.log
+**/yarn-error.log
+
+# Builds
+web/dist
+server/web/dist
+
+# Secretos y config local
+.env
+server/.env
+**/.env.local
+**/.env.*.local
+
+# Storage de usuario (NUNCA debe entrar a una imagen)
+storage
+server/storage
+**/thumbnails
+
+# Git / IDE / SO
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Flutter (la app Android no hace falta dentro del contenedor)
+app
+
+# Docs y outputs
+**/*.md
+docker-compose.yml.bak
+
+# Backups y temporales
+*.log
+*.bak
+*.tmp
